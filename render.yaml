@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: marquee-black
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "true"
+      # Uses /tmp on Render Free (ephemeral). When upgrading to a paid plan with a Disk mounted at /data,
+      # change DB_PATH to /data/reservations.sqlite and add the disk section below.
+      - key: DB_PATH
+        value: /tmp/reservations.sqlite
+      - key: CONCIERGE_PASSWORD
+        generateValue: true
+      - key: CLIENT_RECEIPTS
+        value: "false"
+    # disk:
+    #   name: data
+    #   mountPath: /data
+    #   sizeGB: 1

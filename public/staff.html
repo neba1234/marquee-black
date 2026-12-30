@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Concierge Dashboard | Marquee Black</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/staff.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="wrap nav"><a class="brand" href="/">MARQUEE <span>BLACK</span></a><a href="/">Client website</a></div></header>
+  <main class="wrap section">
+    <p class="eyebrow">Concierge dashboard</p><h1>Booking requests.</h1>
+    <p id="message" role="status">Loading requests…</p>
+    <button class="button small" id="refresh" type="button">Refresh requests</button> <span id="live" class="live-status">Connecting…</span>
+    <details id="pricing-panel" class="pricing-panel">
+      <summary>Pricing &amp; rates (editable)</summary>
+      <form id="pricing-form"></form>
+      <p id="pricing-status" role="status"></p>
+    </details>
+    <section id="requests" aria-label="Booking requests"></section>
+  </main>
+</body>
+</html>

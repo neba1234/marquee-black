@@ -1,0 +1,12 @@
+{
+  "name": "capital-black-car",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "staff": "node --env-file-if-exists=.env scripts/staff.js",
+    "backup": "node --env-file-if-exists=.env scripts/backup.js",
+    "test": "node --test test/launch.test.js"
+  }
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Black SUV Loop | Marquee Black</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #111113;
+      color: #faf9f6;
+      font-family: system-ui, sans-serif;
+    }
+    main { width: min(100%, 960px); }
+    h1 { margin: 0 0 16px; font: normal clamp(1.8rem, 4vw, 2.6rem) Georgia, serif; }
+    video, img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      border: 1px solid #39342d;
+      border-radius: 12px;
+      background: #1b1b1e;
+    }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Watch the black SUV loop</h1>
+    <img id="fleet-still" src="fleet-ai.jpg" width="1536" height="1024"
+      alt="Black Cadillac Escalade and black Chevrolet Suburban outside a hotel at dusk">
+    <video id="fleet-video" controls muted loop playsinline preload="none"
+      poster="fleet-ai.jpg" aria-label="Silent animated loop of a black Cadillac Escalade and Chevrolet Suburban" hidden></video>
+  </main>
+  <script>
+    const video = document.querySelector('#fleet-video');
+    const still = document.querySelector('#fleet-still');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function showStill() {
+      video.pause();
+      video.hidden = true;
+      still.hidden = false;
+    }
+
+    function updatePlayback() {
+      if (reducedMotion.matches) {
+        showStill();
+        return;
+      }
+      if (!video.hasAttribute('src')) video.src = 'fleet-motion.mp4';
+      still.hidden = true;
+      video.hidden = false;
+      video.play().catch(() => {});
+    }
+
+    video.addEventListener('error', showStill);
+    reducedMotion.addEventListener('change', updatePlayback);
+    updatePlayback();
+  </script>
+</body>
+</html>
